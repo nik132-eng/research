@@ -19,8 +19,8 @@ Project repo: [`nik132-eng/walkthrough-3d`](https://github.com/nik132-eng/walkth
 |---|---|
 | [analysis/](analysis/README.md) | Questions 1 to 4 (seven docs, metrics script, data) |
 | [research/01-instagram-prompts-review.md](research/01-instagram-prompts-review.md) | Question 5 |
-| `research/02-market-scan.md` | Question 6 (scout report, pending) |
-| `research/03-movable-furniture-tech.md` | Question 7 (scout report, pending) |
-| `research/04-open-source-reuse.md` | Question 8 (scout report, pending) |
-| `research/05-recommendation.md` | Lead synthesis (pending) |
+| [research/02-market-scan.md](research/02-market-scan.md) | Question 6 (scout report) |
+| [research/03-movable-furniture-tech.md](research/03-movable-furniture-tech.md) | Question 7 (scout report) |
+| [research/04-open-source-reuse.md](research/04-open-source-reuse.md) | Question 8 (scout report) |
+| [research/05-recommendation.md](research/05-recommendation.md) | Lead synthesis and recommended order of work |
 | [sources/instagram-prompts/](sources/instagram-prompts/) | The six prompt slides, as found |
