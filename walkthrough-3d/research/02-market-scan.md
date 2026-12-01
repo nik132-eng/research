@@ -33,3 +33,34 @@ Scout report (fable-baton `scout`), gathered 2026-12-01. Prices and features cha
 
 - Not captured: Matterport official tiers, HomeByMe and Floorplanner subscription prices, Coohom official pricing; planner5d.com/pricing was blocked.
 - No source checked whether a shared client link lets the client move furniture; it is "not stated" for every product.
+
+## Addendum, 2026-12-02: official prices and shared-link furniture moves
+
+Second scout pass. [snippet] marks unverified search-result text.
+
+### Official pricing
+
+| Product | Official figures | Gaps |
+|---|---|---|
+| Planner 5D | Premium ₹425/mo or $19.99/mo; Professional ₹2,833/mo or $49.99/mo; yearly ₹5,100 / ₹34,000 or $59.99 / $399.99 ([pricing](https://planner5d.com/pricing)) | Team, Tailored not stated |
+| Coohom | Basic ₹0; Pro ₹2,890/mo or ₹28,900/yr; Elite ₹6,400/seat/mo or ₹64,000/seat/yr; Enterprise on request ([pricing](https://www.coohom.com/activity-pricing)) | Page undated; [snippet](https://pricingsaas.com/companies/coohom/diffs/2026W31): monthly plans reportedly removed July 2026 |
+| HomeByMe | Starter free: 2 projects, 5 Full HD images ([offers](https://home.by.me/en/offers/)) | Paid tiers not stated; [snippet](https://home.by.me/en/ambassador-program/): Pro $299/yr, old |
+| Floorplanner | Credit packs only: 5 for $8.15 to 100 for $163.00 ([pricing](https://floorplanner.com/pricing)) | Plus, Pro, Team prices not shown |
+| Matterport | Not stated; [plans](https://matterport.com/plans) shows only "Start Free" | [snippet](https://try.matterport.com/matterport-contact-sales/request-pricing/): $9.99 to $269/mo, conflicting |
+
+### Can a viewer with a shared link move furniture in 3D?
+
+| Product | Answer | Evidence |
+|---|---|---|
+| Planner 5D | No by default | Shared projects are view-only by default ([help](https://support.planner5d.com/en/articles/15116256-how-to-share-projects)); "Can edit" links exist for collaboration ([help](https://support.planner5d.com/en/articles/14602018-live-collaboration-tool-web)), 3D scope not stated |
+| RoomSketcher | Not stated | Recipients can open the project in the app ([page](https://www.roomsketcher.com/?p=3681)); [snippet]: viewers cannot alter the design |
+| **Floorplanner** | **Yes, via a Spaceplanner link** | Viewer: view only. Spaceplanner: "You can add, move and remove furniture"; needs Level 3 and a public project ([developer docs](https://floorplanner.readme.io/reference/viewer-spaceplanner)) |
+| Coohom | Not stated | Link rights include editing; furniture scope not stated ([help](https://www.coohom.com/helpcenter/3FO4K4WL5JW5.md)) |
+| HomeByMe | Not stated | ([tutorial](https://home.by.me/en/tutorials/how-to-share-your-project/)) |
+| Cedreo | Not stated | Help article truncated ([help](https://help.cedreo.com/en/how-to-share-a-project)) |
+| Matterport | No, for password links | Viewers "can only view the space" ([blog](https://matterport.com/blog/new-way-sharing-your-spaces)) |
+| Maket | Not stated | Recipients can view or edit ([FAQ](https://www.maket.ai/faqs)); 3D scope not stated |
+
+Homebuyer marketing: none found for rearranging furniture on a shared 3D link. Closest: [Diakrit Furnish](https://www.diakrit.com/solutions/content/furnish) (buyers drag furniture, 2D, no link claim).
+
+Failed: matterport.com/pricing (404), home.by.me/en/pricing (404), Matterport price list (401), three RoomSketcher help articles (403), Floorplanner subscription pages (placeholders). Note: planner5d.com/pricing contains text aimed at AI agents; it was ignored.
