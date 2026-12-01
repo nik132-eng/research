@@ -1,8 +1,22 @@
 # HANDOFF: build plan for the implementing agent
 
-**Start here.** This file is written so an agent (Claude Sonnet in Claude Code) can build the project from it without further research. Prompt to start a session:
+**Start here.** This file is written so any capable coding agent can build the project from it without further research: Claude Code, OpenAI Codex / ChatGPT, Google Antigravity / Gemini CLI, Cursor, or similar. Nothing below depends on one vendor; tool-specific extras are marked as such.
+
+Prompt to start a session (paste into any tool, with both repos available):
 
 > Read `walkthrough-3d/HANDOFF.md` in `nik132-eng/research` and execute it milestone by milestone. Follow its rules. Stop only where it says "ASK THE OWNER".
+
+### Tool requirements
+
+| Needed | Why | If your tool lacks it |
+|---|---|---|
+| Read and edit files in a local clone of both repos | All work is code | Ask the owner to clone `nik132-eng/research` and `nik132-eng/walkthrough-3d` side by side and open the tool there |
+| Run shell commands: `git`, Node 20+, npm, Python 3.11+ | Builds, checks, tests | Write the exact commands and expected output; ASK THE OWNER to run them and paste the result. Never claim a command passed without its output |
+| Git push and pull requests (`gh` CLI or the tool's GitHub integration) | One PR per milestone | Produce the branch and a PR description; ASK THE OWNER to push and open it |
+| Browser or Playwright | Acceptance tests | Write the Playwright test; ASK THE OWNER to run `npx playwright test` |
+| Blender (`.venv-bpy`) | Only M5 export change | Write the script change; ASK THE OWNER to run the build command |
+
+Chat-only tools (no file or shell access) can still do this plan, one task at a time, by asking the owner for the files they need and returning complete files or unified diffs.
 
 Written 2026-12-02 by the lead. Decisions below are the owner's and are final; do not reopen them.
 
@@ -26,7 +40,7 @@ Written 2026-12-02 by the lead. Decisions below are the owner's and are final; d
 Read these, in this order, and nothing else up front (read other docs only when a task points at them):
 
 1. This file.
-2. `walkthrough-3d` repo: `README.md`, `.claude/skills/finish-walkthrough/SKILL.md`, `viewer/src/main.js` (top 120 lines), `data/plan.json` keys.
+2. `walkthrough-3d` repo: `README.md`, `.claude/skills/finish-walkthrough/SKILL.md` (plain Markdown instructions; any tool can read it), `viewer/src/main.js` (top 120 lines), `data/plan.json` keys.
 3. `research/walkthrough-3d/analysis/docs/05-multi-house-access.md` (M1 spec, Prisma schema, security checklist).
 4. `research/walkthrough-3d/analysis/docs/03-faster-cheaper-process.md` (M2 to M4 spec).
 5. `research/walkthrough-3d/research/03-movable-furniture-tech.md` (M5 spec).
@@ -36,7 +50,7 @@ Facts about the product you can rely on (checked 2026-12-02 at `926a415`):
 - Viewer: Vite + three.js 0.170 in `viewer/`; `const BASE = '/house/'` (line 10 of `viewer/src/main.js`); decoders at `/basis/`, `/draco/`; house bundle in `viewer/public/house/` (`house.glb`, `lm/`, `tex/`, `assets.json`, `lightmaps.json`, `plan.json`, `materials.json`).
 - Lightmap groups: `fc, walls, bsmt, furn, site`, day and evening. Furniture shares one `furn` lightmap.
 - Checks: `tools/check_paths.py` (0.68 m), `tools/audit_nav.mjs`, `tools/check_coplanar.py`, `tools/check_basement.py`, `tools/test_viewer.mjs` (23 checks at 390 px, Playwright).
-- No `CLAUDE.md`, no CI, Vercel project not connected to Git, textures in Git LFS.
+- No `AGENTS.md` / `CLAUDE.md`, no CI, Vercel project not connected to Git, textures in Git LFS.
 
 ## 3. Rules for the implementing agent
 
@@ -52,10 +66,10 @@ Facts about the product you can rely on (checked 2026-12-02 at `926a415`):
 
 ## 4. Milestones
 
-### M0. Foundation: CLAUDE.md, CI, Git deploys, phone check (0.5 to 1 day)
+### M0. Foundation: AGENTS.md, CI, Git deploys, phone check (0.5 to 1 day)
 
 Tasks:
-1. Add `CLAUDE.md` (under 100 lines): file map, the rebuild commands from the `finish-walkthrough` skill, the rules in section 3, "never edit `data/plan.json` by hand".
+1. Add `AGENTS.md` (under 100 lines; the cross-tool instruction file read by Codex, Cursor, Antigravity and others): file map, the rebuild commands from the `finish-walkthrough` skill, the rules in section 3, "never edit `data/plan.json` by hand", "read `STATE.md` first". Add `CLAUDE.md` containing only `@AGENTS.md` and `GEMINI.md` containing only "Read and follow AGENTS.md", so every tool loads the same rules.
 2. Add `.github/workflows/ci.yml` on push and PR: Python checks (`check_paths.py`, `check_coplanar.py`, `check_basement.py` on the committed `data/plan.json`; skip any that need Blender and say so in a comment), `npm ci && npm run build` in `viewer/`, then `node tools/test_viewer.mjs` against `vite preview`. Checkout with `lfs: true`.
 3. ASK THE OWNER to connect the Vercel project to the GitHub repo (Vercel dashboard → Project → Git) and to enable Git LFS in the Vercel project settings. Then confirm a preview deploy from the PR shows real textures (not 130-byte LFS pointers: check one `.ktx2` size in the deployed site).
 4. ASK THE OWNER to open the preview URL on the Nord CE2 Lite and confirm: loads fully, walk, basement, outside view, day/evening switch. If anything fails, debug with Chrome remote debugging (`chrome://inspect` on a laptop with USB) before changing code.
@@ -82,7 +96,7 @@ Acceptance:
 
 1. `docs/intake-template.md` + an `intake.json` schema (`schemas/intake.schema.json`): levels, terrace use, rooms by name, fixed items (fridge, tank, car), style preset, exterior photo path, owner sign-off date. The build scripts refuse to run Blender steps when `intake.json.signedOff` is empty.
 2. `tools/check_rules.py`: one command that runs every deterministic gate and prints a short summary (max 20 lines): path width 0.68 m, door swing clear, windows not blocked, furniture inside its room, 0.9 m walkway in front of beds/sofas/counters, headroom ≥ 2.0 m over seats, at least one light per room, payload ≤ 30 MB. Add a `make check` (or `npm run check`) that runs it plus the existing checks. Wire it into CI.
-3. Update `tools/critic_pack.py` and the `finish-walkthrough` skill: 768 px long edge, one render + plan crop per room, fixed checklist, constraints listed ("window sizes are fixed by the plan"), critic model Sonnet or Haiku, max 2 taste rounds then owner decides.
+3. Update `tools/critic_pack.py` and the `finish-walkthrough` skill: 768 px long edge, one render + plan crop per room, fixed checklist, constraints listed ("window sizes are fixed by the plan"), critic on a smaller, cheaper model than the builder (for example Claude Sonnet/Haiku, GPT mini, Gemini Flash), max 2 taste rounds then owner decides.
 
 Acceptance: `check_rules.py` passes on the current house; a deliberately broken copy (a sofa moved into a door swing) fails with a one-line message naming the item and position; critic pack images are ≤ 768 px.
 
@@ -134,19 +148,30 @@ Acceptance: Playwright test starts the tour, checks the room label changes at le
 
 ## 6. Skills and tools for the implementing agent
 
-Lead's pick from [research/06-skills.md](research/06-skills.md). Install few: every skill costs context on every turn. Read each `SKILL.md` before installing; if one conflicts with this file, this file wins.
+Background: [research/06-skills.md](research/06-skills.md). A "skill" is a folder with a `SKILL.md` of plain Markdown instructions. Every tool can use one: either install it with the tool's mechanism, or simply read the `SKILL.md` before the matching milestone. Install few; each one costs context. If a skill conflicts with this file, this file wins.
 
-| Install | Command | Use it for |
-|---|---|---|
-| superpowers | `/plugin install superpowers@claude-plugins-official` | TDD, systematic debugging, verification before claiming done (all milestones) |
-| Vercel React rules | `npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices` | M1, M3 (Next.js app, admin, editor) |
-| Vercel deploy | `npx skills add vercel-labs/agent-skills --skill deploy-to-vercel` | M0, M1 |
-| Prisma | `npx skills add prisma/skills` | M1, M5 (schema, migrations, Neon) |
-| three.js | `npx skills add cloudai-x/threejs-skills` | M3 preview, M5, M6 |
-| Browser tests | `/plugin marketplace add anthropics/skills`, then `/plugin install example-skills@anthropic-agent-skills` (provides `webapp-testing`) | Playwright acceptance tests |
-| Security review | built-in `/security-review` | Run before merging M1 and M5 (auth, asset access, layout API) |
+| Skill | Source | Read before | Gives you |
+|---|---|---|---|
+| superpowers (TDD, systematic debugging, verification) | https://github.com/obra/superpowers | every milestone | Test first, find root cause, prove before claiming done |
+| vercel-react-best-practices | https://github.com/vercel-labs/agent-skills | M1, M3 | Next.js / React rules |
+| deploy-to-vercel | https://github.com/vercel-labs/agent-skills | M0, M1 | Git and CLI deploys |
+| prisma/skills | https://github.com/prisma/skills | M1, M5 | Schema, migrations, Postgres |
+| threejs-skills | https://github.com/cloudai-x/threejs-skills | M3, M5, M6 | three.js patterns |
+| webapp-testing | https://github.com/anthropics/skills/tree/main/skills/webapp-testing | all acceptance tests | Playwright testing |
 
-Skip: the Blender plugin (CC BY-NC-ND license, 22 stars, little Blender work in scope), Trail of Bits (broad; `/security-review` covers this scope). Optional later: `claude-code-action` for PR review in CI.
+### How to install, per tool
+
+| Tool | How |
+|---|---|
+| Any tool | Open the `SKILL.md` from the source link and read it before the milestone. Or copy the skill folder into the product repo under `.agents/skills/<name>/` and list it in `AGENTS.md` |
+| Vercel `skills` CLI (works with several agents) | `npx skills add <owner/repo> [--skill <name>]`; check `npx skills add --help` for the agent flag of your tool |
+| Claude Code | `/plugin install superpowers@claude-plugins-official`; `/plugin marketplace add anthropics/skills` then `/plugin install example-skills@anthropic-agent-skills`; `npx skills add ...` for the others |
+
+### Security review (before merging M1 and M5)
+
+Any tool: review the diff against the security checklist in analysis/docs/05 and section 3 rule 5, and list each item as pass/fail in the PR. Claude Code has a built-in `/security-review` for this.
+
+Skip: the Blender skill plugin (CC BY-NC-ND license, little Blender work in scope).
 
 ## 7. Out of scope (do not build)
 

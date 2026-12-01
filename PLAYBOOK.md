@@ -1,6 +1,6 @@
 # Research playbook (fable-baton)
 
-Each research project in this repo is run with the [fable-baton](https://github.com/realgarit/fable-baton) roles. The lead model keeps the judgement; cheaper agents do the labour.
+Each research project in this repo is run with the [fable-baton](https://github.com/realgarit/fable-baton) roles. The lead model keeps the judgement; cheaper agents do the labour. The tiers below name Claude models; with another vendor use its equivalent (top model as lead, mid tier as executor, small fast model as scout and verifier). Without subagents, one agent plays each role in turn.
 
 | Role | Model tier | Does | Never does |
 |---|---|---|---|
